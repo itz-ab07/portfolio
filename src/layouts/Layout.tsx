@@ -1,16 +1,18 @@
-import React from 'react'
+import type { ReactNode } from 'react'
+import Navbar from '@/components/Navbar'
 
 interface LayoutProps {
-  children: React.ReactNode
+  children: ReactNode
 }
 
-export const Layout: React.FC<LayoutProps> = ({ children }) => {
+export const Layout = ({ children }: LayoutProps) => {
   return (
     <div className="relative min-h-screen flex flex-col bg-background text-text-primary">
-      {/* Header/Navbar placeholder will integrate here in future phases */}
+      {/* Header/Navbar */}
+      <Navbar />
       
       {/* Page Content Shell */}
-      <main className="flex-grow flex flex-col">
+      <main className="flex-grow flex flex-col pt-16 md:pt-20">
         {children}
       </main>
 

@@ -1,6 +1,7 @@
 export interface Project {
   title: string
   slug: string
+  category: string // e.g. "Systems", "Developer Tooling"
   summary: string
   description: string
   tech: string[]
