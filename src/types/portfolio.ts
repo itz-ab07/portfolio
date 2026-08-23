@@ -10,6 +10,22 @@ export interface Project {
     github?: string
     demo?: string
   }
+  status?: string
+  meta?: {
+    role?: string
+    duration?: string
+    teamSize?: string
+  }
+  overview?: string
+  problemStatement?: string
+  solution?: string
+  process?: string[]
+  challenges?: {
+    title: string
+    description: string
+  }[]
+  learnings?: string[]
+  futureImprovements?: string[]
 }
 
 export interface Experience {

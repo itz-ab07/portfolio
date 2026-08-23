@@ -73,7 +73,39 @@ export const portfolioData: PortfolioData = {
       links: {
         github: 'https://github.com/placeholder', // PLACEHOLDER
         demo: 'https://demo.com/placeholder' // PLACEHOLDER: Omit if not available
-      }
+      },
+      status: '[Completed]',
+      meta: {
+        role: '[Lead Engineer]',
+        duration: '[3 Months]',
+        teamSize: '[1 (Solo)]'
+      },
+      overview: '[Detailed project overview placeholder text. This section explains the high-level purpose of the project, who it was built for, and the motivation behind creating it. You should replace this text with your actual project overview.]',
+      problemStatement: '[Detailed problem statement placeholder text. Explain the core engineering challenge or inefficiency that inspired this project. Why was this problem difficult or interesting to solve? For example, highlight concurrency bottlenecks, scale issues, or build compilation latency.]',
+      solution: '[Detailed solution placeholder text. Describe how your system solves the problem statement. Highlight architectural patterns, core algorithms, and choices of data formats or replication methods.]',
+      process: [
+        '[Process Phase 1: Research & Requirements Gathering - Analyzed requirements and defined system constraints.]',
+        '[Process Phase 2: Design & Prototyping - Modeled system structures, API schemas, and replication logs.]',
+        '[Process Phase 3: Implementation & Benchmarking - Coded modules, ran stress tests, and measured latency improvements.]'
+      ],
+      challenges: [
+        {
+          title: '[Challenge 1: Latency / Concurrency Bottleneck]',
+          description: '[Describe the engineering trade-off or challenge here. For instance, explaining the choice between mutex locks and channel-based coordination in Go, or async scheduling overhead in Rust. Detail the solution and why it was chosen.]'
+        },
+        {
+          title: '[Challenge 2: Network / Data Partition Recovery]',
+          description: '[Explain the second engineering challenge, such as handling backpressure during high event volumes, raft consensus edge cases, or memory-allocation leaks in long-running services. Outline the trade-offs involved.]'
+        }
+      ],
+      learnings: [
+        '[Core lesson 1: Insights gained on distributed system architectures or profiling compiler bottlenecks.]',
+        '[Core lesson 2: Learned the trade-offs of using certain caching strategies and memory alignment optimization.]'
+      ],
+      futureImprovements: [
+        '[Future Improvement 1: Plans to support automated horizontal clustering or multi-threading optimizations.]',
+        '[Future Improvement 2: Add compile-time macros or dynamic buffer allocations to decrease heap requirements.]'
+      ]
     },
     {
       title: '[PROJECT TITLE PLACEHOLDER 2]',
@@ -88,7 +120,32 @@ export const portfolioData: PortfolioData = {
       ],
       links: {
         github: 'https://github.com/placeholder' // PLACEHOLDER
-      }
+      },
+      status: '[Active Development]',
+      meta: {
+        role: '[Contributor]',
+        duration: '[6 Months]',
+        teamSize: '[3 Engineers]'
+      },
+      overview: '[Detailed project overview placeholder text for Project 2.]',
+      problemStatement: '[Detailed problem statement placeholder text for Project 2.]',
+      solution: '[Detailed solution placeholder text for Project 2.]',
+      process: [
+        '[Design & Modeling Phase]',
+        '[Deployment & CI Pipelines Integration]'
+      ],
+      challenges: [
+        {
+          title: '[Challenge: Dependency Resolution Graph Cycles]',
+          description: '[Detail the challenge of mapping cyclic nodes in dependency streams and resolving them in the AST parser compiler.]'
+        }
+      ],
+      learnings: [
+        '[Gained deep understanding of static compilation pipelines and AST node traversals.]'
+      ],
+      futureImprovements: [
+        '[Optimize parsing tree memory footprints.]'
+      ]
     },
     {
       title: '[PROJECT TITLE PLACEHOLDER 3]',
@@ -103,7 +160,32 @@ export const portfolioData: PortfolioData = {
       ],
       links: {
         github: 'https://github.com/placeholder' // PLACEHOLDER
-      }
+      },
+      status: '[Completed]',
+      meta: {
+        role: '[Infrastructure Developer]',
+        duration: '[2 Months]',
+        teamSize: '[Solo]'
+      },
+      overview: '[Detailed project overview placeholder text for Project 3.]',
+      problemStatement: '[Detailed problem statement placeholder text for Project 3.]',
+      solution: '[Detailed solution placeholder text for Project 3.]',
+      process: [
+        '[Analysis & Requirements Gathering]',
+        '[Writing benchmark routines and profiling memory allocations]'
+      ],
+      challenges: [
+        {
+          title: '[Challenge: Thread-Safety in Non-blocking Queue]',
+          description: '[Explain trade-offs between lock-free atomic pointer swaps and coarse-grained mutex locking under high thread contention.]'
+        }
+      ],
+      learnings: [
+        '[Understand memory ordering primitives and CPU cache-line alignment patterns.]'
+      ],
+      futureImprovements: [
+        '[Support custom memory allocator interfaces to bypass OS malloc latency overhead.]'
+      ]
     }
   ],
   achievements: [],
