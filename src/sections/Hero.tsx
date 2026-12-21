@@ -48,7 +48,10 @@ export const Hero = () => {
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-background py-20 overflow-hidden">
+    <section
+      id="hero"
+      className="relative min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)] flex items-center justify-center bg-background py-12 pb-20 md:py-16 md:pb-24 overflow-hidden"
+    >
       <Container>
         <motion.div
           variants={containerVariants}
@@ -155,7 +158,7 @@ export const Hero = () => {
       </Container>
 
       {/* Subtle, Static Downward Scroll Cue */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1 text-text-secondary/40 select-none pointer-events-none">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1 text-text-secondary/40 select-none pointer-events-none">
         <span className="text-[9px] tracking-widest uppercase font-mono">Scroll</span>
         <ArrowDown size={11} className="stroke-[1.5]" />
       </div>

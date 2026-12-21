@@ -6,11 +6,13 @@ import { useLocation } from 'react-router-dom'
  * of the page, ensuring correct user visual flow on transition.
  */
 export const ScrollToTop = () => {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+  }, [pathname, hash])
 
   return null
 }

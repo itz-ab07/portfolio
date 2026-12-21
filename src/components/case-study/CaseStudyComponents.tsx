@@ -14,7 +14,7 @@ interface ComponentProps {
 // 1. Back to Projects Link Helper
 export const BackToProjects = () => (
   <Link
-    to="/"
+    to="/#projects"
     className="inline-flex items-center text-xs font-mono tracking-wider text-text-secondary hover:text-text-primary transition-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent py-2 group select-none"
   >
     <ArrowLeft size={11} className="mr-1.5 group-hover:-translate-x-0.5 transition-transform" />

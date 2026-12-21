@@ -1,6 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
 import { portfolioData } from '@/constants/portfolioData'
-import Layout from '@/layouts/Layout'
 import Container from '@/layouts/Container'
 import PageWrapper from '@/layouts/PageWrapper'
 import {
@@ -47,52 +46,50 @@ export const ProjectCaseStudy = () => {
 
   return (
     <PageWrapper>
-      <Layout>
-        {project ? (
-          <Container className="py-12 md:py-16 space-y-12 max-w-3xl">
-            {/* 1. Back to Projects link */}
-            <BackToProjects />
+      {project ? (
+        <Container className="py-12 md:py-16 space-y-12 max-w-3xl">
+          {/* 1. Back to Projects link */}
+          <BackToProjects />
 
-            {/* 2. Project Hero Block */}
-            <ProjectHero project={project} />
+          {/* 2. Project Hero Block */}
+          <ProjectHero project={project} />
 
-            {/* 3. Quick Information Block */}
-            <QuickInfo project={project} />
+          {/* 3. Quick Information Block */}
+          <QuickInfo project={project} />
 
-            {/* 4. Overview Section */}
-            <ProjectOverview project={project} />
+          {/* 4. Overview Section */}
+          <ProjectOverview project={project} />
 
-            {/* 5. Problem Statement Section */}
-            <ProjectProblem project={project} />
+          {/* 5. Problem Statement Section */}
+          <ProjectProblem project={project} />
 
-            {/* 6. Solution Section */}
-            <ProjectSolution project={project} />
+          {/* 6. Solution Section */}
+          <ProjectSolution project={project} />
 
-            {/* 7. Architecture Section */}
-            <ProjectArchitecture />
+          {/* 7. Architecture Section */}
+          <ProjectArchitecture />
 
-            {/* 8. Tech Stack tag catalog */}
-            <ProjectTechDetails project={project} />
+          {/* 8. Tech Stack tag catalog */}
+          <ProjectTechDetails project={project} />
 
-            {/* 9. Development Process Section */}
-            <ProjectProcess project={project} />
+          {/* 9. Development Process Section */}
+          <ProjectProcess project={project} />
 
-            {/* 10. Challenges & Trade-offs Section */}
-            <ProjectChallenges project={project} />
+          {/* 10. Challenges & Trade-offs Section */}
+          <ProjectChallenges project={project} />
 
-            {/* 11. Key Learnings Section */}
-            <ProjectLearnings project={project} />
+          {/* 11. Key Learnings Section */}
+          <ProjectLearnings project={project} />
 
-            {/* 12. Future Improvements Section */}
-            <ProjectFuture project={project} />
+          {/* 12. Future Improvements Section */}
+          <ProjectFuture project={project} />
 
-            {/* 13. Dynamic prev/next pager navigation */}
-            <ProjectNavigation currentSlug={project.slug} />
-          </Container>
-        ) : (
-          <ProjectNotFound />
-        )}
-      </Layout>
+          {/* 13. Dynamic prev/next pager navigation */}
+          <ProjectNavigation currentSlug={project.slug} />
+        </Container>
+      ) : (
+        <ProjectNotFound />
+      )}
     </PageWrapper>
   )
 }

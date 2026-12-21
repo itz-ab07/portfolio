@@ -41,7 +41,7 @@ export const PageWrapper = ({ children }: PageWrapperProps) => {
       initial="initial"
       animate="animate"
       exit="exit"
-      className="min-h-screen flex flex-col"
+      className="flex-grow flex flex-col"
     >
       {children}
     </motion.div>
