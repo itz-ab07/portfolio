@@ -1,17 +1,20 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { portfolioData } from '@/constants/portfolioData'
 import { useActiveSection } from '@/hooks/useActiveSection'
-import { cn } from '@/lib/utils'
+import { cn, getScrollBehavior } from '@/lib/utils'
 import { Container } from '@/layouts/Container'
 import { Button } from '@/components/ui/Button'
 
 const NAV_ITEMS = [
   { label: 'Experience', id: 'experience' },
+  { label: 'Education', id: 'education' },
   { label: 'Projects', id: 'projects' },
+  { label: 'Competitive Programming', id: 'competitive-programming' },
   { label: 'Achievements', id: 'achievements' },
+  { label: 'Skills', id: 'skills' },
   { label: 'Contact', id: 'contact' },
 ] as const
 
@@ -53,9 +56,9 @@ export const Navbar = ({ isOpen, onOpenChange }: NavbarProps) => {
     onOpenChange(false)
   }, [location.pathname, onOpenChange])
 
-  // Close mobile menu if resized to desktop breakpoint
+  // Close mobile/tablet menu if resized to desktop breakpoint
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(min-width: 768px)')
+    const mediaQuery = window.matchMedia('(min-width: 1024px)')
     const handleMediaChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
         onOpenChange(false)
@@ -136,11 +139,11 @@ export const Navbar = ({ isOpen, onOpenChange }: NavbarProps) => {
   const handleNavClick = (e: React.MouseEvent, id: string) => {
     e.preventDefault()
     onOpenChange(false)
-    
+
     if (location.pathname === '/') {
       const el = document.getElementById(id)
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
+        el.scrollIntoView({ behavior: getScrollBehavior() })
       }
     } else {
       navigate(`/#${id}`)
@@ -148,77 +151,83 @@ export const Navbar = ({ isOpen, onOpenChange }: NavbarProps) => {
   }
 
   return (
-    <header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-200 h-16 md:h-20 flex items-center',
-        isScrolled 
-          ? 'bg-background/80 backdrop-blur-md border-b border-border-subtle' 
-          : 'bg-transparent border-b border-transparent'
-      )}
-    >
-      <Container className="flex items-center justify-between">
-        {/* Name Logo */}
-        <Link 
-          to="/" 
-          onClick={() => {
-            onOpenChange(false)
-            window.scrollTo({ top: 0, behavior: 'smooth' })
-          }}
-          className="text-sm font-semibold tracking-wider hover:text-text-secondary transition-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent font-sans select-none"
-        >
-          {portfolioData.name.toUpperCase()}
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center space-x-8">
-          <ul className="flex items-center space-x-8 text-xs font-medium tracking-wider uppercase font-sans">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id && location.pathname === '/'
-              return (
-                <li key={item.id}>
-                  <a
-                    href={`/#${item.id}`}
-                    onClick={(e) => handleNavClick(e, item.id)}
-                    className={cn(
-                      'transition-smooth hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent py-2',
-                      isActive ? 'text-text-primary' : 'text-text-secondary'
-                    )}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-
-          <Button 
-            variant="secondary" 
-            size="sm" 
-            href={portfolioData.socials.resume}
-            external
+    <>
+      <header
+        className={cn(
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-200 h-16 md:h-20 flex items-center',
+          isScrolled
+            ? 'bg-background/80 backdrop-blur-md border-b border-border-subtle'
+            : 'bg-transparent border-b border-transparent'
+        )}
+      >
+        <Container className="flex items-center justify-between gap-4">
+          {/* Name Logo */}
+          <Link
+            to="/"
+            onClick={() => {
+              onOpenChange(false)
+              if (location.pathname === '/' && !location.hash) {
+                window.scrollTo({ top: 0, behavior: getScrollBehavior() })
+              }
+            }}
+            className="text-sm font-semibold tracking-wider hover:text-text-secondary transition-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent font-sans whitespace-nowrap shrink-0"
           >
-            Resume
-          </Button>
-        </nav>
+            {portfolioData.name.toUpperCase()}
+          </Link>
 
-        {/* Mobile Navigation Toggle Button */}
-        <button
-          ref={toggleButtonRef}
-          type="button"
-          onClick={handleToggle}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex md:hidden text-text-secondary hover:text-text-primary transition-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent p-1"
-        >
-          {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-        </button>
-      </Container>
+          {/* Desktop Navigation Links */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-6 min-w-0">
+            <ul className="flex items-center gap-3.5 xl:gap-5 text-[11px] font-medium tracking-wide uppercase font-sans">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id && location.pathname === '/'
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={`/#${item.id}`}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={cn(
+                        'transition-smooth hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent py-2 whitespace-nowrap',
+                        isActive ? 'text-text-primary' : 'text-text-secondary'
+                      )}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
 
-      {/* Mobile Drawer Overlay */}
+            <Button
+              variant="secondary"
+              size="sm"
+              href={portfolioData.socials.resume}
+              external
+              className="shrink-0 whitespace-nowrap"
+            >
+              Resume
+            </Button>
+          </nav>
+
+          {/* Mobile / Tablet Navigation Toggle Button */}
+          <button
+            ref={toggleButtonRef}
+            type="button"
+            onClick={handleToggle}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="flex lg:hidden text-text-secondary hover:text-text-primary transition-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent p-1 shrink-0"
+          >
+            {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </Container>
+      </header>
+
+      {/* Mobile / Tablet Drawer Overlay (rendered outside <header> so backdrop-filter never clips fixed positioning) */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             ref={drawerRef}
             id="mobile-navigation"
             role="dialog"
@@ -228,20 +237,21 @@ export const Navbar = ({ isOpen, onOpenChange }: NavbarProps) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeInOut' }}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 bg-background/98 backdrop-blur-lg flex flex-col md:hidden"
+            className="fixed inset-x-0 top-16 md:top-20 bottom-0 z-40 bg-background/98 backdrop-blur-lg flex flex-col lg:hidden overflow-y-auto"
           >
-            <Container className="flex-1 flex flex-col py-10 justify-between">
-              <nav aria-label="Mobile navigation links" className="flex flex-col space-y-6">
-                <ul className="flex flex-col space-y-6 text-sm font-medium tracking-widest uppercase font-sans">
+            <Container className="flex-1 flex flex-col py-6 md:py-10 justify-between gap-6">
+              <nav aria-label="Mobile navigation links" className="flex flex-col">
+                <ul className="flex flex-col text-sm font-medium tracking-widest uppercase font-sans">
                   {NAV_ITEMS.map((item) => {
                     const isActive = activeSection === item.id && location.pathname === '/'
                     return (
-                      <li key={item.id} className="border-b border-border-subtle/50 pb-4">
+                      <li key={item.id} className="border-b border-border-subtle/50">
                         <a
                           href={`/#${item.id}`}
                           onClick={(e) => handleNavClick(e, item.id)}
+                          aria-current={isActive ? 'location' : undefined}
                           className={cn(
-                            'block py-1 text-base transition-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
+                            'block py-3.5 text-sm sm:text-base transition-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent',
                             isActive ? 'text-text-primary' : 'text-text-secondary'
                           )}
                         >
@@ -253,10 +263,10 @@ export const Navbar = ({ isOpen, onOpenChange }: NavbarProps) => {
                 </ul>
               </nav>
 
-              <div className="flex flex-col space-y-4 pb-10">
-                <Button 
-                  variant="primary" 
-                  size="lg" 
+              <div className="flex flex-col pb-4 md:pb-6">
+                <Button
+                  variant="primary"
+                  size="lg"
                   href={portfolioData.socials.resume}
                   className="w-full text-sm font-semibold tracking-wider uppercase py-3.5"
                   external
@@ -265,10 +275,10 @@ export const Navbar = ({ isOpen, onOpenChange }: NavbarProps) => {
                 </Button>
               </div>
             </Container>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   )
 }
 

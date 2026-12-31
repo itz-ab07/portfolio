@@ -1,49 +1,50 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { portfolioData } from '@/constants/portfolioData'
+import { usePageMeta } from '@/hooks/usePageMeta'
+import { getScrollBehavior } from '@/lib/utils'
 import PageWrapper from '@/layouts/PageWrapper'
 import Hero from '@/sections/Hero'
 import Experience from '@/sections/Experience'
+import Education from '@/sections/Education'
 import Projects from '@/sections/Projects'
-import Container from '@/layouts/Container'
+import CompetitiveProgramming from '@/sections/CompetitiveProgramming'
+import Achievements from '@/sections/Achievements'
+import Skills from '@/sections/Skills'
+import Contact from '@/sections/Contact'
 
 export const Home = () => {
   const location = useLocation()
 
+  usePageMeta(
+    `${portfolioData.name} — ${portfolioData.headline}`,
+    `${portfolioData.name}, B.Tech Electronics & Communication Engineering undergraduate at IIIT Surat. ${portfolioData.valueProp}`
+  )
+
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '')
+    if (!location.hash) return
+
+    const id = location.hash.slice(1)
+    const frame = requestAnimationFrame(() => {
       const el = document.getElementById(id)
       if (el) {
-        const timer = setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' })
-        }, 150) // short delay to ensure rendering completes
-        return () => clearTimeout(timer)
+        el.scrollIntoView({ behavior: getScrollBehavior() })
       }
-    }
-  }, [location.hash])
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [location.hash, location.key])
 
   return (
     <PageWrapper>
-      {/* Core Hero Section (Phase 2) */}
       <Hero />
-      
-      {/* Professional Experience Section (Phase 3) */}
       <Experience />
-      
-      {/* Featured Projects Section (Phase 4A) */}
+      <Education />
       <Projects />
-      
-      <div id="achievements" className="min-h-[60vh] flex items-center justify-center border-t border-border-subtle">
-        <Container className="text-center py-20 text-text-secondary/30 font-mono text-xs">
-          [ACHIEVEMENTS SECTION PLACEHOLDER]
-        </Container>
-      </div>
-      
-      <div id="contact" className="min-h-[60vh] flex items-center justify-center border-t border-border-subtle">
-        <Container className="text-center py-20 text-text-secondary/30 font-mono text-xs">
-          [CONTACT SECTION PLACEHOLDER]
-        </Container>
-      </div>
+      <CompetitiveProgramming />
+      <Achievements />
+      <Skills />
+      <Contact />
     </PageWrapper>
   )
 }

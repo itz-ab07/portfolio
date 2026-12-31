@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 
 interface PageWrapperProps {
   children: ReactNode
@@ -36,7 +36,7 @@ export const PageWrapper = ({ children }: PageWrapperProps) => {
 
 
   return (
-    <motion.div
+    <m.div
       variants={pageVariants}
       initial="initial"
       animate="animate"
@@ -44,7 +44,7 @@ export const PageWrapper = ({ children }: PageWrapperProps) => {
       className="flex-grow flex flex-col"
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 

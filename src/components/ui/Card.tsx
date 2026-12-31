@@ -32,19 +32,9 @@ export const CardTitle = ({ className, ...props }: React.HTMLAttributes<HTMLHead
 )
 CardTitle.displayName = 'CardTitle'
 
-export const CardDescription = ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
-  <p className={cn('text-xs text-text-secondary font-sans', className)} {...props} />
-)
-CardDescription.displayName = 'CardDescription'
-
 export const CardContent = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div className={cn('p-6 pt-0', className)} {...props} />
 )
 CardContent.displayName = 'CardContent'
-
-export const CardFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex items-center p-6 pt-0', className)} {...props} />
-)
-CardFooter.displayName = 'CardFooter'
 
 export default Card

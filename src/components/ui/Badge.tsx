@@ -15,7 +15,7 @@ export const Badge: React.FC<BadgeProps> = ({
   return (
     <span
       className={cn(
-        'inline-flex items-center font-mono text-[11px] leading-4 font-normal px-2 py-0.5 rounded select-none',
+        'inline-flex items-center font-mono text-[11px] leading-4 font-normal px-2 py-0.5 rounded',
         // Visual presets
         variant === 'default' && 'bg-surface text-text-secondary border border-border-subtle',
         variant === 'accent' && 'bg-accent/10 text-accent border border-accent/20',

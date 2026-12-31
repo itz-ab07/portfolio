@@ -17,22 +17,23 @@ export function useActiveSection(sectionIds: readonly string[], resetKey?: strin
       return
     }
 
+    const observedIds = elements.map((el) => el.id)
+    const elementById = new Map(elements.map((el) => [el.id, el]))
+
     const resolveActiveSection = (visibleSections: Set<string>) => {
       if (window.scrollY < 80 || visibleSections.has('hero')) {
         setActiveSection('')
         return
       }
 
-      // If scrolled to the very bottom of the document, activate the last section
+      // If scrolled to the very bottom of the document, activate the last observed section
       const atBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 2
       if (atBottom) {
-        const lastSectionId = [...sectionIds].reverse().find((id) => id !== 'hero')
-        if (lastSectionId) {
-          setActiveSection(lastSectionId)
-          return
-        }
+        const lastSectionId = [...observedIds].reverse().find((id) => id !== 'hero')
+        setActiveSection(lastSectionId ?? '')
+        return
       }
 
       // Pick the intersecting section covering the largest portion of the center band
@@ -42,9 +43,9 @@ export function useActiveSection(sectionIds: readonly string[], resetKey?: strin
       let bestId = ''
       let bestOverlap = 0
 
-      sectionIds.forEach((id) => {
+      observedIds.forEach((id) => {
         if (id === 'hero' || !visibleSections.has(id)) return
-        const el = document.getElementById(id)
+        const el = elementById.get(id)
         if (!el) return
         const rect = el.getBoundingClientRect()
         const overlap = Math.max(

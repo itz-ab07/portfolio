@@ -14,6 +14,7 @@ export const GitHubIcon: React.FC<IconProps> = ({ size = 18, className, ...props
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
+    aria-hidden="true"
     className={className}
     {...props}
   >
@@ -32,6 +33,7 @@ export const LinkedInIcon: React.FC<IconProps> = ({ size = 18, className, ...pro
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
+    aria-hidden="true"
     className={className}
     {...props}
   >
@@ -51,6 +53,7 @@ export const MailIcon: React.FC<IconProps> = ({ size = 18, className, ...props }
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
+    aria-hidden="true"
     className={className}
     {...props}
   >

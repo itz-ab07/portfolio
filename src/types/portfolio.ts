@@ -1,7 +1,15 @@
+export interface ProjectGalleryItem {
+  src: string
+  alt: string
+  caption: string
+  width?: number
+  height?: number
+}
+
 export interface Project {
   title: string
   slug: string
-  category: string // e.g. "Systems", "Developer Tooling"
+  category: string
   summary: string
   description: string
   tech: string[]
@@ -10,6 +18,7 @@ export interface Project {
     github?: string
     demo?: string
   }
+  gallery?: ProjectGalleryItem[]
   status?: string
   meta?: {
     role?: string
@@ -40,9 +49,30 @@ export interface Experience {
   link?: string
 }
 
+export interface Education {
+  institution: string
+  degree: string
+  duration: string
+  location?: string
+  cgpa?: string
+  expectedGraduation?: string
+  coursework?: string[]
+}
+
+export interface CompetitiveProfile {
+  platform: string
+  metricLabel: string
+  metricValue: string
+  detail?: string
+  handle?: string
+  url?: string
+}
+
 export interface Achievement {
   title: string
   description: string
+  year?: string
+  category?: string
   metrics?: {
     label: string
     value: string
@@ -72,7 +102,9 @@ export interface PortfolioData {
   }
   socials: SocialLinks
   experiences: Experience[]
+  education: Education[]
   projects: Project[]
+  competitiveProfiles: CompetitiveProfile[]
   achievements: Achievement[]
   toolbox: ToolboxCategory[]
 }

@@ -1,195 +1,252 @@
 import type { PortfolioData } from '@/types/portfolio'
 
 /**
- * CENTRAL PORTFOLIO DATA CONFIGURATION (GENERIC PLACEHOLDERS)
- * 
- * Replace all placeholder values below with your authentic credentials,
- * real projects, and actual professional experience.
- * 
- * This file is the single source of truth for the entire application.
+ * Central source of truth for portfolio content.
+ * Contains only verified information provided by Ansh Bhutani.
  */
 export const portfolioData: PortfolioData = {
-  name: '[YOUR NAME]', // PLACEHOLDER
-  headline: '[YOUR HEADLINE]', // PLACEHOLDER: e.g. "Software Engineer focused on Distributed Systems"
-  valueProp: '[Describe your engineering focus, what you enjoy building, and your core technical philosophy in 1-2 lines.]', // PLACEHOLDER
+  name: 'Ansh Bhutani',
+  headline: 'Software & Quantitative Engineer',
+  valueProp:
+    'Interested in building software systems and exploring quantitative research.',
   statusBadge: {
-    label: '[YOUR CURRENT STATUS]', // PLACEHOLDER: e.g. "Open to roles" or "Building toolchain v2"
-    active: true
+    label: "B.Tech ECE '28 · IIIT Surat",
+    active: true,
   },
   socials: {
-    email: 'placeholder@domain.com', // PLACEHOLDER
-    github: 'https://github.com/placeholder', // PLACEHOLDER
-    linkedin: 'https://linkedin.com/in/placeholder', // PLACEHOLDER
-    resume: '#placeholder-resume' // PLACEHOLDER
+    email: 'bhutaniansh07@gmail.com',
+    github: 'https://github.com/itz-ab07',
+    linkedin: 'https://www.linkedin.com/in/ansh-bhutani-245580333',
+    resume: '/resume.pdf',
   },
-  
-  // PLACEHOLDER EXPERIENCES
+
   experiences: [
     {
-      organization: '[COMPANY NAME PLACEHOLDER 1]',
-      role: '[ROLE TITLE PLACEHOLDER]',
-      employmentType: 'Full-time',
-      duration: '[Duration, e.g. May 2026 – Present]',
-      location: '[Location, e.g. Remote / San Francisco, CA]',
-      summary: '[Brief 2-3 line summary of your core responsibilities and the scale of systems worked on.]',
+      organization: 'WorldQuant',
+      role: 'Quant Research Consultant',
+      duration: 'June 2026 – July 2026',
+      summary:
+        'Researched, backtested, and validated quantitative trading signals (alphas) using financial data and systematic investment methodologies.',
       highlights: [
-        '[Key outcome bullet: Describe a specific system built, optimized, or scaled with measurable metrics if possible.]',
-        '[Key infrastructure bullet: Detail your technical contributions, caching patterns, or database compaction improvements.]',
-        '[Key developer productivity bullet: Explain CI/CD enhancements, build toolchain migrations, or mentoring contributions.]'
+        'Researched and designed quantitative trading signals (alphas) using financial data and systematic investment methodologies.',
+        'Performed backtesting and validation of alpha strategies across multiple market universes and regions.',
+        'Applied statistical analysis and optimization techniques to improve signal uniqueness and predictive strength.',
       ],
-      tech: ['[Tech 1]', '[Tech 2]', '[Tech 3]'],
-      link: '#' // PLACEHOLDER
+      tech: [
+        'Quantitative Research',
+        'Alpha Modeling',
+        'Backtesting',
+        'Statistical Analysis',
+      ],
     },
-    {
-      organization: '[COMPANY NAME PLACEHOLDER 2]',
-      role: '[ROLE TITLE PLACEHOLDER]',
-      employmentType: 'Full-time',
-      duration: '[Duration, e.g. Jan 2025 – Apr 2026]',
-      location: '[Location, e.g. Seattle, WA]',
-      summary: '[Brief 2-3 line summary of your core responsibilities and the systems worked on.]',
-      highlights: [
-        '[Key outcome bullet: Detail a major feature or infrastructure component designed with outcome-based statistics.]',
-        '[Key coordination bullet: Describe how you worked with API teams, client libraries, or partition latency resolutions.]'
-      ],
-      tech: ['[Tech 1]', '[Tech 2]', '[Tech 3]'],
-      link: '#' // PLACEHOLDER
-    }
   ],
-  
-  // PLACEHOLDER PROJECTS (Phase 4A/B)
+
+  education: [
+    {
+      institution: 'Indian Institute of Information Technology, Surat',
+      degree: 'B.Tech in Electronics & Communication Engineering',
+      duration: '2024 – 2028',
+      location: 'Surat, Gujarat',
+      cgpa: '8.46',
+      expectedGraduation: '2028',
+      coursework: [
+        'Data Structures and Algorithms',
+        'Operating System',
+        'Prob & Stat',
+        'Linear Algebra with Computational Applications',
+      ],
+    },
+  ],
+
   projects: [
     {
-      title: '[PROJECT TITLE PLACEHOLDER 1]',
-      slug: 'project-placeholder-1',
-      category: '[CATEGORY PLACEHOLDER]', // e.g. "Systems Engineering", "Developer Tooling"
-      summary: '[One-sentence summary of the core engineering problem solved by this project.]',
-      description: '[A detailed 2-3 line placeholder description of the project, including its architecture, layout constraints, and specific goals. Replace this with your actual project outline.]',
-      tech: ['[Tech 1]', '[Tech 2]', '[Tech 3]'],
+      title: 'Trading Strategy Arena',
+      slug: 'trading-strategy-arena',
+      category: 'Quantitative Systems',
+      summary:
+        'A trading strategy backtesting and evaluation platform with risk/return metrics and equity-curve comparison.',
+      description:
+        'A trading strategy backtesting and evaluation platform supporting multiple strategies, including momentum, mean reversion, RSI and custom strategies. Includes performance evaluation using metrics such as Sharpe ratio, maximum drawdown, alpha and beta, along with equity-curve visualization and strategy comparisons.',
+      tech: ['Python', 'yfinance', 'Pandas', 'NumPy', 'Tkinter'],
       highlights: [
-        '[Key architectural choice: Explain why this consensus model or network configuration was selected]',
-        '[Core engineering solution: Describe how caching latency or compiler parsing graph issues were resolved]',
-        '[Key performance metric: Detail your database compaction, throughput scaling, or build time savings]'
+        'Supports momentum, mean reversion, RSI, and custom trading strategies.',
+        'Evaluates strategies using Sharpe ratio, maximum drawdown, alpha, and beta.',
+        'Provides equity-curve visualization and side-by-side strategy comparisons.',
       ],
       links: {
-        github: 'https://github.com/placeholder', // PLACEHOLDER
-        demo: 'https://demo.com/placeholder' // PLACEHOLDER: Omit if not available
+        github: 'https://github.com/itz-ab07/Trading-Strategy-Arena',
       },
-      status: '[Completed]',
-      meta: {
-        role: '[Lead Engineer]',
-        duration: '[3 Months]',
-        teamSize: '[1 (Solo)]'
-      },
-      overview: '[Detailed project overview placeholder text. This section explains the high-level purpose of the project, who it was built for, and the motivation behind creating it. You should replace this text with your actual project overview.]',
-      problemStatement: '[Detailed problem statement placeholder text. Explain the core engineering challenge or inefficiency that inspired this project. Why was this problem difficult or interesting to solve? For example, highlight concurrency bottlenecks, scale issues, or build compilation latency.]',
-      solution: '[Detailed solution placeholder text. Describe how your system solves the problem statement. Highlight architectural patterns, core algorithms, and choices of data formats or replication methods.]',
-      process: [
-        '[Process Phase 1: Research & Requirements Gathering - Analyzed requirements and defined system constraints.]',
-        '[Process Phase 2: Design & Prototyping - Modeled system structures, API schemas, and replication logs.]',
-        '[Process Phase 3: Implementation & Benchmarking - Coded modules, ran stress tests, and measured latency improvements.]'
-      ],
-      challenges: [
+      gallery: [
         {
-          title: '[Challenge 1: Latency / Concurrency Bottleneck]',
-          description: '[Describe the engineering trade-off or challenge here. For instance, explaining the choice between mutex locks and channel-based coordination in Go, or async scheduling overhead in Rust. Detail the solution and why it was chosen.]'
+          src: '/images/projects/trading-strategy-arena/single-backtest.webp',
+          alt: 'Equity curve plot showing portfolio value over time from a single backtest run in Trading Strategy Arena',
+          caption: 'Single-strategy backtest equity curve plotting portfolio value over time.',
+          width: 702,
+          height: 367,
         },
         {
-          title: '[Challenge 2: Network / Data Partition Recovery]',
-          description: '[Explain the second engineering challenge, such as handling backpressure during high event volumes, raft consensus edge cases, or memory-allocation leaks in long-running services. Outline the trade-offs involved.]'
-        }
+          src: '/images/projects/trading-strategy-arena/strategy-tournament.webp',
+          alt: 'Strategy Tournament equity curves comparing MomentumAgent, MeanReversionAgent, and RSIAgent from 2023-01 to 2024-01',
+          caption: 'Strategy tournament comparing Momentum, Mean Reversion, and RSI equity curves.',
+          width: 1400,
+          height: 666,
+        },
       ],
-      learnings: [
-        '[Core lesson 1: Insights gained on distributed system architectures or profiling compiler bottlenecks.]',
-        '[Core lesson 2: Learned the trade-offs of using certain caching strategies and memory alignment optimization.]'
-      ],
-      futureImprovements: [
-        '[Future Improvement 1: Plans to support automated horizontal clustering or multi-threading optimizations.]',
-        '[Future Improvement 2: Add compile-time macros or dynamic buffer allocations to decrease heap requirements.]'
-      ]
+      overview:
+        'Trading Strategy Arena is a desktop backtesting and evaluation platform built in Python to test and compare algorithmic trading strategies against historical market data.',
+      problemStatement:
+        'Evaluating multiple trading strategies consistently requires standardized historical data loading, repeatable simulation logic, and uniform risk-adjusted metrics rather than ad-hoc scripts.',
+      solution:
+        'Built a unified evaluation workflow supporting momentum, mean reversion, RSI, and custom strategies with Sharpe ratio, maximum drawdown, alpha, beta, equity-curve visualization, and strategy comparison inside a Tkinter interface backed by Pandas, NumPy, and yfinance.',
     },
     {
-      title: '[PROJECT TITLE PLACEHOLDER 2]',
-      slug: 'project-placeholder-2',
-      category: '[CATEGORY PLACEHOLDER]',
-      summary: '[One-sentence summary of the core engineering problem solved by this project.]',
-      description: '[A detailed 2-3 line placeholder description of the project, including its architecture, layout constraints, and specific goals. Replace this with your actual project outline.]',
-      tech: ['[Tech 1]', '[Tech 2]'],
+      title: 'NexusForge',
+      slug: 'nexusforge',
+      category: 'Real-Time Systems',
+      summary:
+        'A collaborative coding platform featuring room-based collaboration, cursor tracking, chat, code execution, problem discovery, and AI-assisted suggestions.',
+      description:
+        'A collaborative coding platform focused on real-time collaboration, room-based coding, cursor tracking, chat, code execution, problem discovery and AI-assisted suggestions.',
+      tech: [
+        'React',
+        'TypeScript',
+        'Node.js',
+        'Socket.IO',
+        'WebRTC',
+        'C++',
+        'Python',
+      ],
       highlights: [
-        '[Key architectural choice: Detail the database schema or protocol selected]',
-        '[Core engineering solution: Explain how real-time communication delays or dependency cycles were solved]'
+        'Real-time room-based coding with cursor tracking and integrated chat.',
+        'C++ and Python code execution alongside problem discovery.',
+        'WebRTC communication support and AI-assisted coding suggestions.',
       ],
       links: {
-        github: 'https://github.com/placeholder' // PLACEHOLDER
+        github: 'https://github.com/itz-ab07/NexusForge',
       },
-      status: '[Active Development]',
-      meta: {
-        role: '[Contributor]',
-        duration: '[6 Months]',
-        teamSize: '[3 Engineers]'
-      },
-      overview: '[Detailed project overview placeholder text for Project 2.]',
-      problemStatement: '[Detailed problem statement placeholder text for Project 2.]',
-      solution: '[Detailed solution placeholder text for Project 2.]',
-      process: [
-        '[Design & Modeling Phase]',
-        '[Deployment & CI Pipelines Integration]'
-      ],
-      challenges: [
+      gallery: [
         {
-          title: '[Challenge: Dependency Resolution Graph Cycles]',
-          description: '[Detail the challenge of mapping cyclic nodes in dependency streams and resolving them in the AST parser compiler.]'
-        }
+          src: '/images/projects/nexusforge/main.webp',
+          alt: 'NexusForge landing page featuring the collaborative competitive programming hero section and editor preview',
+          caption: 'Landing page showcasing the collaborative coding platform and editor preview.',
+          width: 1400,
+          height: 804,
+        },
+        {
+          src: '/images/projects/nexusforge/dashboard.webp',
+          alt: 'NexusForge Command Center dashboard with platform connections, active rooms, and AI suggestions panels',
+          caption: 'Command Center dashboard for platform connections, active rooms, and suggestions.',
+          width: 1400,
+          height: 697,
+        },
+        {
+          src: '/images/projects/nexusforge/room.webp',
+          alt: 'NexusForge collaborative room interface with squad panel, problem view, C++ code editor, AI Copilot, video call, and team chat',
+          caption: 'Collaborative coding room with shared problem view, editor, AI Copilot, video call, and chat.',
+          width: 1400,
+          height: 762,
+        },
       ],
-      learnings: [
-        '[Gained deep understanding of static compilation pipelines and AST node traversals.]'
-      ],
-      futureImprovements: [
-        '[Optimize parsing tree memory footprints.]'
-      ]
+      overview:
+        'NexusForge is a collaborative coding workspace designed for practicing and discussing algorithmic problems together in shared rooms.',
+      problemStatement:
+        'Remote pair-programming and contest practice typically fragment across separate editors, chat tools, communication apps, and problem portals.',
+      solution:
+        'Combines room-based real-time collaboration, cursor tracking, chat, WebRTC, C++ and Python code execution, problem discovery, and AI-assisted suggestions into a single web workspace built with React, TypeScript, Node.js, and Socket.IO.',
     },
-    {
-      title: '[PROJECT TITLE PLACEHOLDER 3]',
-      slug: 'project-placeholder-3',
-      category: '[CATEGORY PLACEHOLDER]',
-      summary: '[One-sentence summary of the core engineering problem solved by this project.]',
-      description: '[A detailed 2-3 line placeholder description of the project, including its architecture, layout constraints, and specific goals. Replace this with your actual project outline.]',
-      tech: ['[Tech 1]', '[Tech 2]', '[Tech 3]'],
-      highlights: [
-        '[Key architectural choice: Describe the message broker or state replication protocol selected]',
-        '[Core engineering solution: Explain cache invalidation or rate limiting rules implemented]'
-      ],
-      links: {
-        github: 'https://github.com/placeholder' // PLACEHOLDER
-      },
-      status: '[Completed]',
-      meta: {
-        role: '[Infrastructure Developer]',
-        duration: '[2 Months]',
-        teamSize: '[Solo]'
-      },
-      overview: '[Detailed project overview placeholder text for Project 3.]',
-      problemStatement: '[Detailed problem statement placeholder text for Project 3.]',
-      solution: '[Detailed solution placeholder text for Project 3.]',
-      process: [
-        '[Analysis & Requirements Gathering]',
-        '[Writing benchmark routines and profiling memory allocations]'
-      ],
-      challenges: [
-        {
-          title: '[Challenge: Thread-Safety in Non-blocking Queue]',
-          description: '[Explain trade-offs between lock-free atomic pointer swaps and coarse-grained mutex locking under high thread contention.]'
-        }
-      ],
-      learnings: [
-        '[Understand memory ordering primitives and CPU cache-line alignment patterns.]'
-      ],
-      futureImprovements: [
-        '[Support custom memory allocator interfaces to bypass OS malloc latency overhead.]'
-      ]
-    }
   ],
-  achievements: [],
-  toolbox: []
+
+  competitiveProfiles: [
+    {
+      platform: 'LeetCode',
+      metricLabel: 'Max Rating',
+      metricValue: '2251',
+      url: 'https://leetcode.com/u/itz_ab07/',
+    },
+    {
+      platform: 'Codeforces',
+      metricLabel: 'Max Rating',
+      metricValue: '1613',
+      detail: 'Expert',
+      url: 'https://codeforces.com/profile/itz_ab07',
+    },
+    {
+      platform: 'AtCoder',
+      metricLabel: 'Max Rating',
+      metricValue: '1166',
+      detail: '5 kyu',
+      url: 'https://atcoder.jp/users/itz_ab_07',
+    },
+    {
+      platform: 'GeeksforGeeks',
+      metricLabel: 'Problems Solved',
+      metricValue: '300+',
+      detail: 'College Rank 35',
+      url: 'https://www.geeksforgeeks.org/user/bhutanii1n9/',
+    },
+  ],
+
+  achievements: [
+    {
+      title: 'WorldQuant Challenge',
+      description: 'Gold Level',
+      year: '2026',
+      category: 'Quantitative',
+    },
+    {
+      title: 'LeetCode Weekly Contest 504',
+      description: 'Global Rank 481',
+      year: '2026',
+      category: 'Competitive Programming',
+    },
+    {
+      title: 'National Probability Challenge, Techfest IIT Bombay',
+      description: 'Top 10',
+      year: '2025',
+      category: 'Quantitative',
+    },
+    {
+      title: 'CodeRush Weekly Contest',
+      description: '3rd Rank among 1000+ participants',
+      year: '2025',
+      category: 'Competitive Programming',
+    },
+    {
+      title: 'JEE Mains',
+      description: 'Rank 44,718 among approximately 1.5 million candidates',
+      year: '2024',
+      category: 'Academic',
+    },
+    {
+      title: 'HBSE Class 10',
+      description: '97.80%, State Merit',
+      year: '2022',
+      category: 'Academic',
+    },
+  ],
+
+  toolbox: [
+    {
+      category: 'Languages',
+      items: ['C++', 'Python', 'TypeScript'],
+    },
+    {
+      category: 'Web & Real-Time',
+      items: ['React', 'Node.js', 'Express', 'Socket.IO', 'WebRTC'],
+    },
+    {
+      category: 'Quant & Data',
+      items: [
+        'Pandas',
+        'NumPy',
+        'Scikit-learn',
+        'TensorFlow',
+        'PyTorch',
+        'Matplotlib',
+        'yfinance',
+      ],
+    },
+  ],
 }
 
 export default portfolioData
